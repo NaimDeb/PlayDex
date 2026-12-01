@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlayDex · Les patch notes de jeux vidéo, centralisées</title>
+<meta name="description" content="PlayDex centralise et normalise les patch notes de jeux vidéo.">
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Radio+Canada:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1A1A1A; --bg2: #2D2D2D; --fg: #F0F0F0; --muted: #a8a8b3;
+    --primary: #4D40FF; --secondary: #7173FF; --diagram: #020817;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 400 17px/1.6 "Radio Canada", system-ui, sans-serif; }
+  h1, h2, h3, .btn, nav { font-family: Montserrat, system-ui, sans-serif; }
+  h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 .5rem; }
+  h3 { margin: 0 0 .4rem; font-size: 1.05rem; }
+  a { color: var(--secondary); }
+  section { padding: 5rem 1.25rem; }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  .lead { color: var(--muted); max-width: 65ch; margin: 0 0 2.5rem; }
+  .alt { background: #151515; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--bg2); }
+  nav .wrap { display: flex; align-items: center; gap: 1.5rem; padding: .7rem 1.25rem; font-size: .9rem; }
+  nav img { height: 28px; }
+  nav .links { display: flex; gap: 1.2rem; margin-left: auto; overflow-x: auto; }
+  nav .links a { color: var(--muted); text-decoration: none; white-space: nowrap; }
+  nav .links a:hover { color: var(--fg); }
+  nav .btn { padding: .5rem 1rem; margin: 0; }
+
+  .btn { display: inline-flex; align-items: center; gap: .6rem; padding: .85rem 1.6rem; border-radius: 10px; font-weight: 600; text-decoration: none; margin: .3rem; }
+  .btn-demo { background: var(--fg); color: var(--bg); }
+  .btn-demo:hover { background: #fff; }
+  .btn-lg { font-size: 1.15rem; padding: 1.1rem 2.2rem; }
+  .btn-ghost { border: 1px solid #444; color: var(--fg); }
+  .btn-ghost:hover { border-color: var(--secondary); }
+  .demo-off .demo-link { display: none; }
+
+  .hero { min-height: 85vh; display: grid; place-items: center; text-align: center; padding: 3rem 1.25rem; }
+  .hero h1 { font-size: clamp(2.6rem, 8vw, 5rem); font-weight: 800; margin: 0; letter-spacing: -.02em; }
+  .hero h1 span { color: var(--secondary); }
+  .hero p { color: var(--muted); font-size: 1.2rem; max-width: 50ch; margin: 1rem auto 2rem; }
+
+  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: var(--bg2); border-radius: 14px; padding: 1.4rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .stat { font: 800 2.2rem/1 Montserrat, sans-serif; color: var(--secondary); margin-bottom: .5rem; }
+
+  .stack { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .stack span { background: var(--bg2); border-radius: 8px; padding: .35rem .8rem; font-size: .9rem; }
+
+  .gallery { columns: 3 300px; column-gap: 1.25rem; }
+  .sub { font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; color: var(--secondary); margin: 2.5rem 0 1rem; }
+  .sub:first-of-type { margin-top: 0; }
+  figure { margin: 0 0 1.25rem; break-inside: avoid; background: var(--diagram); border: 1px solid var(--bg2); border-radius: 14px; overflow: hidden; }
+  figure a { display: block; }
+  figure img { display: block; width: 100%; max-height: 520px; object-fit: contain; padding: .75rem; }
+  figure.mockup { background: var(--bg2); }
+  figure.mockup img { padding: 0; max-height: none; }
+  figcaption { padding: .8rem 1rem; border-top: 1px solid var(--bg2); font-size: .9rem; color: var(--muted); }
+  figcaption b { color: var(--fg); display: block; }
+
+  .timeline { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--primary); }
+  .timeline li { position: relative; padding: 0 0 1.8rem 1.6rem; }
+  .timeline li::before { content: ""; position: absolute; left: -7px; top: .45rem; width: 12px; height: 12px; border-radius: 50%; background: var(--secondary); }
+  .timeline time { font-family: Montserrat, sans-serif; font-size: .8rem; color: var(--secondary); }
+  .timeline p { margin: .2rem 0 0; color: var(--muted); }
+
+  .demo { text-align: center; }
+  pre { display: inline-block; text-align: left; background: var(--bg2); padding: 1rem 1.4rem; border-radius: 10px; font-size: .9rem; overflow-x: auto; max-width: 100%; margin-top: 2rem; }
+  footer { text-align: center; padding: 2rem; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--bg2); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <img src="img/logo.webp" alt="PlayDex">
+    <div class="links">
+      <a href="#projet">Projet</a>
+      <a href="#conception">Conception</a>
+      <a href="#methode">Méthode</a>
+      <a href="#parcours">Parcours</a>
+    </div>
+    <a class="btn btn-demo demo-link" href="https://playdex.projets-cda.garage404.com/" target="_blank" rel="noopener">Démo</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div>
+    <h1>Play<span>Dex</span></h1>
+    <p>Toutes les patch notes de vos jeux, au même endroit, dans le même format.</p>
+    <a class="btn btn-demo btn-lg demo-link" href="https://playdex.projets-cda.garage404.com/" target="_blank" rel="noopener">Voir la démo</a>
+    <a class="btn btn-ghost btn-lg" href="https://github.com/NaimDeb/PlayDex">Code source</a>
+  </div>
+</header>
+
+<section id="projet">
+  <div class="wrap">
+    <h2>Le projet</h2>
+    <p class="lead">Les notes de mise à jour des jeux vidéo sont éparpillées entre sites officiels, Steam, forums et réseaux sociaux. PlayDex les rassemble et les présente toutes de la même manière : importance, résumé, contenu structuré.</p>
+    <div class="grid">
+      <div class="card"><h3>Automatisé</h3><p>Le catalogue se remplit seul depuis l'API IGDB, et les patch notes sont récupérées directement sur Steam.</p></div>
+      <div class="card"><h3>Communautaire</h3><p>Sur le modèle d'un wiki : les utilisateurs enrichissent et corrigent, avec historique des versions et calcul des différences.</p></div>
+      <div class="card"><h3>Personnel</h3><p>On suit ses jeux et on voit en un coup d'œil combien de nouveautés sont sorties depuis sa dernière visite.</p></div>
+      <div class="card"><h3>Modéré</h3><p>Signalements, avertissements, bannissements et suppression réversible.</p></div>
+    </div>
+    <h3 style="margin-top:2.5rem">Stack technique</h3>
+    <div class="stack">
+      <span>Next.js 15</span><span>React 19</span><span>TypeScript</span><span>Tailwind CSS</span><span>PWA</span>
+      <span>PHP 8.3</span><span>Symfony 7.4</span><span>API Platform 4</span><span>MySQL</span><span>JWT</span>
+      <span>Node.js</span><span>Docker</span><span>GitHub Actions</span><span>FR / EN</span>
+    </div>
+  </div>
+</section>
+
+<section id="conception" class="alt">
+  <div class="wrap">
+    <h2>Conception</h2>
+    <p class="lead">Des maquettes aux diagrammes UML. Cliquez sur une image pour l'ouvrir en grand.</p>
+    <h3 class="sub">Front-end · Interface</h3>
+    <div class="gallery">
+      <figure class="mockup"><a href="img/figma/highfi.png" target="_blank"><img src="img/figma/highfi.png" alt="Maquettes haute fidélité Figma : recherche et fiche jeu" loading="lazy"></a>
+        <figcaption><b>Maquettes haute fidélité</b>Recherche, fiche jeu et version mobile, sur Figma.</figcaption></figure>
+      <figure class="mockup"><a href="img/figma/persona.png" target="_blank"><img src="img/figma/persona.png" alt="Persona utilisateur" loading="lazy"></a>
+        <figcaption><b>Persona</b>Le joueur compétitif qui doit suivre chaque mise à jour.</figcaption></figure>
+      <figure class="mockup"><a href="img/figma/lowfi.png" target="_blank"><img src="img/figma/lowfi.png" alt="Wireframes basse fidélité Figma" loading="lazy"></a>
+        <figcaption><b>Wireframes</b>Accueil, recherche, fiche jeu et patch note, desktop et mobile.</figcaption></figure>
+    </div>
+
+    <h3 class="sub">Back-end · Architecture</h3>
+    <div class="gallery">
+
+      <figure><a href="img/classes.png" target="_blank"><img src="img/classes.png" alt="Diagramme de classes du domaine" loading="lazy"></a>
+        <figcaption><b>Classes · Modèle du domaine</b>Jeux, patch notes, utilisateurs, modération.</figcaption></figure>
+      <figure><a href="img/cas-utilisation.png" target="_blank"><img src="img/cas-utilisation.png" alt="Diagramme de cas d'utilisation" loading="lazy"></a>
+        <figcaption><b>Cas d'utilisation</b>Visiteur, utilisateur, admin et système.</figcaption></figure>
+      <figure><a href="img/composants.png" target="_blank"><img src="img/composants.png" alt="Diagramme de composants" loading="lazy"></a>
+        <figcaption><b>Composants</b>Frontend Next.js et API Symfony découplés.</figcaption></figure>
+      <figure><a href="img/sequence-steam.png" target="_blank"><img src="img/sequence-steam.png" alt="Séquence récupération Steam" loading="lazy"></a>
+        <figcaption><b>Séquence · Récupération Steam</b>Pas d'API publique : un pont Node.js parle le protocole Steam.</figcaption></figure>
+      <figure><a href="img/deploiement.png" target="_blank"><img src="img/deploiement.png" alt="Diagramme de déploiement" loading="lazy"></a>
+        <figcaption><b>Déploiement</b>Conteneurs Docker derrière Nginx, livrés par GitHub Actions.</figcaption></figure>
+      <figure><a href="img/activite-moderation.png" target="_blank"><img src="img/activite-moderation.png" alt="Diagramme d'activité de modération" loading="lazy"></a>
+        <figcaption><b>Activité · Modération</b>Du signalement jusqu'au bannissement éventuel.</figcaption></figure>
+      <figure><a href="img/classes-patterns.png" target="_blank"><img src="img/classes-patterns.png" alt="Diagramme de classes des patterns" loading="lazy"></a>
+        <figcaption><b>Classes · Patterns</b>Template Method, Strategy, décorateur.</figcaption></figure>
+      <figure><a href="img/etats-patchnote.png" target="_blank"><img src="img/etats-patchnote.png" alt="Diagramme d'états d'une patch note" loading="lazy"></a>
+        <figcaption><b>États · Cycle de vie d'une patch note</b>Brouillon, publiée, signalée, supprimée, restaurée.</figcaption></figure>
+      <figure><a href="img/sequence-auth.png" target="_blank"><img src="img/sequence-auth.png" alt="Séquence d'authentification" loading="lazy"></a>
+        <figcaption><b>Séquence · Authentification</b>JWT signé, comptes bannis refusés.</figcaption></figure>
+      <figure><a href="img/sequence-igdb.png" target="_blank"><img src="img/sequence-igdb.png" alt="Séquence import IGDB" loading="lazy"></a>
+        <figcaption><b>Séquence · Import IGDB</b>Import quotidien par lots de 500.</figcaption></figure>
+      <figure><a href="img/sequence-suivre-jeu.png" target="_blank"><img src="img/sequence-suivre-jeu.png" alt="Séquence suivre un jeu" loading="lazy"></a>
+        <figcaption><b>Séquence · Suivre un jeu</b>Requête idempotente, pas de doublon.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="methode">
+  <div class="wrap">
+    <h2>Méthode de travail</h2>
+    <p class="lead">Des itérations courtes plutôt qu'un plan figé : la récupération des patch notes Steam n'avait aucune solution documentée au départ, il fallait prototyper avant de s'engager.</p>
+    <div class="grid">
+      <div class="card"><div class="stat">~80</div><h3>Cartes Trello</h3><p>Suivi en Kanban, priorisation MoSCoW.</p></div>
+      <div class="card"><div class="stat">CI/CD</div><h3>GitHub Actions</h3><p>Tests à chaque push, images Docker construites et déployées automatiquement.</p></div>
+      <div class="card"><div class="stat">370+</div><h3>Commits</h3></div>
+    </div>
+  </div>
+</section>
+
+<section id="parcours" class="alt">
+  <div class="wrap">
+    <h2>Parcours</h2>
+    <p class="lead">Une première version, puis une reprise complète : assainir la dette, compléter les fonctionnalités, industrialiser la mise en production.</p>
+    <ol class="timeline">
+      <li><time>Mars à juillet 2025</time><h3>V1</h3><p>Socle Symfony / API Platform, authentification JWT, import IGDB, rédaction collaborative, premières fonctions de modération.</p></li>
+      <li><time>Septembre 2025</time><h3>Reprise</h3><p>Planning, backlog et priorisation des fonctionnalités.</p></li>
+      <li><time>Janvier à février 2026</time><h3>Refactoring</h3><p>Refactorisation SOLID des composants réalisés pendant mon bac+2.</p></li>
+      <li><time>Février 2026</time><h3>Intégration Steam</h3><p>Prototype exploratoire.</p></li>
+      <li><time>Mars 2026</time><h3>Tests automatisés</h3><p>Pipeline de tests en intégration continue.</p></li>
+      <li><time>Juin à juillet 2026</time><h3>Mise en production</h3><p>Dockerisation, publication d'images, déploiement automatisé.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="demo" class="demo">
+  <div class="wrap">
+    <h2>Essayer PlayDex</h2>
+    <a class="btn btn-demo btn-lg demo-link" href="https://playdex.projets-cda.garage404.com/" target="_blank" rel="noopener">Ouvrir la démo</a>
+    <a class="btn btn-ghost btn-lg" href="https://github.com/NaimDeb/PlayDex#quick-start-with-docker-recommended">Lancer en local</a>
+    <div><pre>git clone https://github.com/NaimDeb/PlayDex.git
+cd PlayDex
+docker compose up --build</pre></div>
+  </div>
+</section>
+
+<footer>PlayDex · Naïm Debard · <a href="https://github.com/NaimDeb/PlayDex">GitHub</a></footer>
+
+<script>
+  // no-cors : réponse opaque si le site répond, rejet si injoignable
+  fetch('https://playdex.projets-cda.garage404.com/', { mode: 'no-cors', signal: AbortSignal.timeout(6000) })
+    .catch(() => document.body.classList.add('demo-off'));
+</script>
+</body>
+</html>
